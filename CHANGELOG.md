@@ -2,6 +2,13 @@
 
 Skill versions track the bundled `references/schema.graphql`, downloaded from `https://ax0.taddy.org/docs/taddy-podcast-api-schema.graphql` at each release. Re-copy the docs mirror and bump the version whenever the API changes.
 
+## 1.1.0 (2026-12-23)
+
+- Blocked feeds: new `references/taddy-api-blocked-feeds.md` for the `getTaddyBlockedFeeds` query, which lists every feed Taddy blocks and why.
+- Metadata changes: new `references/taddy-api-metadata-changes.md` for the `getTaddyMetadataChanges` query, which lists every podcast or episode value Taddy has corrected (explicit flag, language), with the original value and the reason. Both queries are listed in the SKILL.md decision table and reference routing.
+- `schema.graphql` updated: adds both queries and their types, and the feed refresh reasons `SPAM`, `PRIVATE_PODCAST_FEED`, `VIOLATES_COPYRIGHT_OR_TRADEMARK` and `CREATOR_ASKED_TO_REMOVE_FROM_DIRECTORY`. `VIOLATES_TADDY_DISTRIBUTION_POLICY` is deprecated in favour of the more specific reasons.
+- Docs mirror: adds the taddy.org support ticket page (`references/create-a-support-ticket.md`), reduces the skill install steps in `ai-tools-mcp-server.md` to one agent prompt, and puts the bulk download curl examples on one line so they paste cleanly.
+
 ## 1.0.4 (2026-11-12)
 
 - Support tickets: new `references/support-tickets.md` for the `createSupportTicket` mutation and `getMySupportTickets` query. Report a broken or missing podcast (optional `seriesUuid`) from your backend, and get an email plus an optional POST to `callbackUrl` when Taddy resolves it. Listed in the SKILL.md decision table and reference routing.

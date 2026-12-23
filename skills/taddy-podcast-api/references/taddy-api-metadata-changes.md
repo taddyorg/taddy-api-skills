@@ -25,7 +25,6 @@ enum TaddyMetadataChangeReason {
     taddyType
     parentUuid
     field
-    action
     value
     originalValue
     reason

@@ -467,6 +467,9 @@ enum FeedRefreshPriority {
 
 """ The different types of reasons why a feed has a LOW, INACTIVE, or NEVER priority """
 enum FeedRefreshPriorityReason {
+  """ The creator asked Taddy to remove the feed from its directory """
+  CREATOR_ASKED_TO_REMOVE_FROM_DIRECTORY
+
   """ There is another feed in our database that links to the same content """
   DUPLICATE_FEED
 
@@ -478,6 +481,18 @@ enum FeedRefreshPriorityReason {
 
   """ Feed has not had any updates in the last 12 months """
   INACTIVE_FOR_OVER_1_YEAR
+
+  """ This is a private Patreon or Supercast feed that is not meant for the public """
+  PRIVATE_PODCAST_FEED
+
+  """ The feed is spam rather than genuine content (e.g. keyword stuffing, primarily advertising with little other substance, or mass-produced low-quality episodes) """
+  SPAM
+
+  """ The feed republishes someone else's content, or uses their name or brand, without permission """
+  VIOLATES_COPYRIGHT_OR_TRADEMARK
+
+  """ Deprecated. Use one of the other options instead. The feed has been reviewed by a Taddy staff member and is in violation of our distribution policy """
+  VIOLATES_TADDY_DISTRIBUTION_POLICY
 }
 
 """ Genres for different media types. Follows format: TYPE_GENRE_SUBGENRE """
@@ -823,7 +838,7 @@ type Mutation {
   """ Create a webhook that sends the listed events (e.g. podcastepisode.created) to endpointUrl. Requires a Business plan """
   addWebhookUrlForUser(endpointUrl: String!, webhookEvents: [String!]!): Webhook
 
-  """ Create a support ticket for Taddy: a broken or missing feed, unexpected behaviour, or a feature request (comment is max 1000 characters). Pass seriesUuid if it is about a podcast. When the ticket is resolved, if you passed callbackUrl (https) Taddy POSTs { uuid, status, seriesUuid, resolutionNote, resolvedAt } to it, otherwise Taddy emails your account """
+  """ Create a support ticket for Taddy: a broken or missing feed, unexpected behaviour, or a feature request (comment is max 1000 characters). Pass seriesUuid if it is about a podcast or comic series. When the ticket is resolved, if you passed callbackUrl (https) Taddy POSTs { uuid, status, seriesUuid, resolutionNote, resolvedAt } to it, otherwise Taddy emails your account """
   createSupportTicket(callbackUrl: String, comment: String!, seriesUuid: ID): SupportTicket
 
   """ Remove one entry from a filter's AllowList. When the last entry is removed, the filter matches content from any podcast again """
@@ -1271,6 +1286,28 @@ type Query {
     taddyType: TaddyType
   ): PopularityResult
 
+  """ Items Taddy currently blocks, oldest first. To keep in sync: pass the time of your last sync minus 5 minutes as filterForBlockedAfter, page through, and store each row by uuid; re-reading the overlap is harmless because each uuid has at most one row. page is 1-10000 (default 1), limitPerPage is 1-50 (default 25) """
+  getTaddyBlockedFeeds(
+    """ (Optional) Only items blocked after this time (Epoch time in seconds) """
+    filterForBlockedAfter: Int
+
+    """ (Optional) Only the block for this item """
+    filterForUuid: ID
+    limitPerPage: Int
+    page: Int
+  ): [TaddyBlockedFeed]
+
+  """ Changes Taddy currently has in effect on creators' metadata, oldest first. To keep in sync: pass the time of your last sync minus 5 minutes as filterForChangedAfter, page through, and store each row by (uuid, field); re-reading the overlap is harmless because each (uuid, field) has at most one row. filterForUuid returns an item's own changes, and for a podcast series its episodes' changes too. page is 1-10000 (default 1), limitPerPage is 1-50 (default 25) """
+  getTaddyMetadataChanges(
+    """ (Optional) Only changes made after this time (Epoch time in seconds) """
+    filterForChangedAfter: Int
+
+    """ (Optional) Only changes for this item, plus its episodes' when it is a podcast series """
+    filterForUuid: ID
+    limitPerPage: Int
+    page: Int
+  ): [TaddyMetadataChange]
+
   """ Get Top Charts By Country """
   getTopChartsByCountry(
     """ Which country do you want the Top Charts for."""
@@ -1532,7 +1569,7 @@ type SupportTicket {
   """ Date resolved (Epoch time in seconds) """
   resolvedAt: Int
 
-  """ The podcastseries the ticket is about (if any) """
+  """ The podcastseries or comicseries the ticket is about (if any) """
   seriesUuid: ID
 
   """ If the ticket is open or resolved """
@@ -1549,6 +1586,75 @@ enum SupportTicketStatus {
 
   """ Taddy has resolved the ticket """
   RESOLVED
+}
+
+""" An item Taddy has blocked: it is no longer available on Taddy. Only blocks currently in effect are listed """
+type TaddyBlockedFeed {
+  """ When the item was blocked (Epoch time in seconds) """
+  dateBlocked: Int!
+
+  """ Why Taddy blocked the item """
+  reason: TaddyBlockedFeedReason!
+
+  """ The type of the item: podcastseries, comicseries, creator or hostingprovider """
+  taddyType: String!
+
+  """ The uuid of the blocked item """
+  uuid: ID!
+}
+
+""" Why Taddy API blocked an item """
+enum TaddyBlockedFeedReason {
+  """ The creator asked Taddy API to remove their feed from our directory """
+  CREATOR_ASKED_TO_REMOVE_FROM_DIRECTORY
+
+  """ Another feed on Taddy API has the same content """
+  DUPLICATE_FEED
+
+  """ The feed is a private podcast feed and not meant to be public """
+  PRIVATE_PODCAST_FEED
+
+  """ The feed is spam rather than genuine content (e.g. keyword stuffing, primarily advertising with little other substance, or mass-produced low-quality episodes) """
+  SPAM
+
+  """ The feed republishes someone else's content, or uses their name or brand, without permission """
+  VIOLATES_COPYRIGHT_OR_TRADEMARK
+}
+
+""" A change Taddy made to what a creator's feed says (e.g. marking a podcast as explicit). """
+type TaddyMetadataChange {
+  """ When the change was made (Epoch time in seconds) """
+  dateChanged: Int!
+
+  """ The field Taddy changed: isExplicitContent or language """
+  field: String!
+
+  """ The creator's value, as a string. Null when the feed has no value for this field """
+  originalValue: String
+
+  """ For an episode: the uuid of its podcast series. Null for a podcast series """
+  parentUuid: ID
+
+  """ Why Taddy made the change """
+  reason: TaddyMetadataChangeReason!
+
+  """ The type of the item: podcastseries or podcastepisode """
+  taddyType: String!
+
+  """ The uuid of the item that changed """
+  uuid: ID!
+
+  """ Taddy's value, as a string: "true" or "false", or a value such as "ENGLISH" """
+  value: String!
+}
+
+""" Why Taddy API made a TaddyMetadataChange """
+enum TaddyMetadataChangeReason {
+  """ The content is sexually explicit but hasn't flagged itself as explicit, so Taddy flags it as explicit """
+  SEXUALLY_EXPLICIT_CONTENT
+
+  """ The feed lists the wrong language, so Taddy sets the right one """
+  WRONG_LANGUAGE
 }
 
 """ Types of media available on Taddy """

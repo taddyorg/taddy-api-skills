@@ -3,8 +3,8 @@ name: taddy-podcast-api
 description: 'Build against the Taddy API (api.taddy.org), a GraphQL API for podcast data: details on any podcast or episode, full-text search, latest episodes across a list of podcasts, Apple top charts, episode transcripts, and webhooks for new or updated podcasts or episodes. Use this skill whenever the user mentions Taddy, a podcast API, podcast or episode data, transcripts, podcast or episode search, podcast webhooks, RSS feed monitoring, or podcast charts, or is building anything that needs podcast data (a player, a feed, a newsletter, brand monitoring, a research tool), even if they never say "Taddy". Also use it for Taddy error codes, API key and auth setup, rate limits, API request counts, or transcript credits.'
 license: MIT
 metadata:
-  version: "1.0.4"
-  updated: "2026-11-13"
+  version: "1.1.0"
+  updated: "2026-12-23"
   source: "https://github.com/taddyorg/taddy-api-skills"
 ---
 
@@ -66,6 +66,8 @@ The error codes are `API_KEY_INVALID`, `API_RATE_LIMIT_EXCEEDED` (per-minute lim
 | Detect changes without webhooks | `hash`, `childrenHash` on `PodcastSeries` | `references/podcastseries.md` |
 | Add a podcast to the directory | REST `POST https://taddy.org/feeds/add-podcastseries` | `references/add-a-podcastseries-to-taddy.md` |
 | Report unexpected results from the API (like a broken or missing podcast), or ask for a new feature, and be notified when Taddy resolves it | `createSupportTicket`, `getMySupportTickets` | `references/support-tickets.md` |
+| Which feeds Taddy has blocked, and why (spam, duplicate, private feed, copyright, creator request) | `getTaddyBlockedFeeds` | `references/taddy-api-blocked-feeds.md` |
+| Which podcast metadata Taddy has corrected (explicit flag, language), with the original value and the reason | `getTaddyMetadataChanges` | `references/taddy-api-metadata-changes.md` |
 | A copy of the whole directory | Not the query API; enterprise export plus webhooks | `references/bulk-download-podcastseries.md` |
 | Remaining monthly requests or transcript credits | `getApiRequestsRemaining`, `getTranscriptCreditsRemaining` | `references/errors-and-quota.md` |
 
@@ -116,6 +118,7 @@ Open the page that matches the task; each is self-contained. Type pages (Podcast
 | Starter code, plain | `scripts/taddy_client.js`, `scripts/taddy_client.py`, `scripts/taddy_throttled.js`, `scripts/taddy_throttled.py`, `scripts/webhook-express.js` |
 | Starter code, typed (TypeScript) | `scripts/taddy_client_typed.ts`, `scripts/codegen.ts`, `scripts/graphql/` (fragments and queries, including `scripts/graphql/queries/GetEpisodeTranscript.graphql`) |
 | Support tickets: report a broken or missing podcast or unexpected results from Taddy API, callback and email on resolve | `references/support-tickets.md` |
+| Data quality: feeds Taddy blocked and metadata it corrected, with reasons, and how to fetch only what is new | `references/taddy-api-blocked-feeds.md`, `references/taddy-api-metadata-changes.md` |
 | Taddy MCP server: install, tool-to-query map, how to use it next to this skill | `references/ai-tools-mcp-server.md` |
 
 ## Escape hatch
