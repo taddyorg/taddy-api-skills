@@ -33,7 +33,7 @@ enum TaddyBlockedFeedReason {
     uuid
     taddyType
     reason
-    dateChanged
+    dateBlocked
   }
 }
 
@@ -56,5 +56,5 @@ type TaddyBlockedFeed {
 | --- | --- | --- |
 | `page` | no | 1–10000 (default 1). |
 | `limitPerPage` | no | 1–50 (default 25). |
-| `filterForChangedAfter` | no | Only blocked feeds made after this time (Epoch time in seconds). Use it to fetch only what is new since your last sync. |
+| `filterForBlockedAfter` | no | Only feeds blocked after this time (Epoch time in seconds). Use it to fetch only what is new since your last sync. |
 | `filterForUuid` | no | Check if this item is blocked |
