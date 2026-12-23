@@ -2,6 +2,23 @@
 
 Recent updates to Taddy API. 
 
+## High Quality podcast data on Taddy API
+
+December 23, 2026
+
+We added 2 new queries with the goal of maintaining high quality of data on Taddy API.
+
+- [TaddyMetadataChanges](./taddy-api-metadata-changes.md) - When we noticed a podcast has provided incorrect metadata about their podcast, we will fix it. (e.g: a podcast has not tagged itself with the correct language OR a podcast has sexually explicit content but hasn't marked themselves as sexually explicit)
+- [TaddyBlockedFeed](./taddy-api-blocked-feeds.md)  - (the feed is spam, a duplicate feed of existing content, feed contains copyright violations)
+
+In both cases, our aim is to be transparent, so we list every change we made and provide the reason why.
+
+## Agentically create a support ticket
+
+December 3, 2026
+
+You can always email `danny@taddy.org` for support, but if already have a Taddy API account and would like to agentically send a support ticket, you also have the option of using [SupportTicket](./create-a-support-ticket.md).
+
 ## Skill & MCP Server for Taddy API
 
 November 5, 2026

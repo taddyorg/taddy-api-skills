@@ -32,14 +32,18 @@ If a feed has been set as LOW, INACTIVE, or NEVER priority, you can check the re
 
 ```graphql
 enum FeedRefreshPriorityReason {
+  SPAM
   INACTIVE_FOR_OVER_1_YEAR
   DUPLICATE_FEED
   ERROR_PARSING_FEED
   FEED_URL_NOT_WORKING
-  PRIVATE_PODCAST_FEED
-  VIOLATES_TADDY_DISTRIBUTION_POLICY 
+  PRIVATE_PODCAST_FEED 
+  VIOLATES_COPYRIGHT_OR_TRADEMARK
+  CREATOR_ASKED_TO_REMOVE_FROM_DIRECTORY
 }
 ```
+
+`SPAM` - The feed is spam rather than genuine content (e.g. keyword stuffing, primarily advertising with little other substance, or mass-produced low-quality episodes)
 
 `INACTIVE_FOR_OVER_1_YEAR` - Feed has not had any updates in the last 12 months
 
@@ -51,7 +55,9 @@ enum FeedRefreshPriorityReason {
 
 `PRIVATE_PODCAST_FEED` - This is a private Patreon or Supercast feed that is not meant for the public
 
-`VIOLATES_TADDY_DISTRIBUTION_POLICY` - The feed has been reviewed by a Taddy staff member and is in violation of [our distribution policy](https://taddy.org/terms-of-service/distribution-policy). We may remove some details but still keep a record of the feed so that it cannot be added back and because we want to be transparent about what we have removed from our API.
+`VIOLATES_COPYRIGHT_OR_TRADEMARK` - The feed republishes someone else's content, or uses their name or brand, without permission
+
+`CREATOR_ASKED_TO_REMOVE_FROM_DIRECTORY` - The creator asked Taddy API to remove their feed from our directory
 
 ## How to check the FeedRefreshPriority for a podcast
 

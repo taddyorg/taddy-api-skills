@@ -64,6 +64,10 @@ An API for developers to get details on over 4 million podcasts, 200 million epi
 
 [FeedRefreshDetails](./feed-refresh-details.md) - Details on how often Taddy checks a podcast feed for updates
 
+[TaddyMetadataChange](./taddy-api-metadata-changes.md) - List of changes we’ve made for mislabeled tags
+
+[TaddyBlockedFeed](./taddy-api-blocked-feeds.md) - List of blocked feeds that violate our [Distribution Policy](https://taddy.org/terms-of-service/distribution-policy)
+
 [WebhookFilter](./webhook-filter-type.md) - Programmatically add, update or remove webhook filters.
 
 [Person](./person.md) - People listed on the podcast including their roles (Host, Guest, etc).
@@ -83,6 +87,8 @@ An API for developers to get details on over 4 million podcasts, 200 million epi
 [ChapterLink](./episode-chapter-link.md) - Link details where you can download chapters for an episode.
 
 [AlternateEnclosureLink](./episode-alternate-enclosure-link.md) - Link details to alternative content formats for an episode (video or higher quality audio files)
+
+[SupportTicket](./create-a-support-ticket.md) - Create a support ticket programatically
 
 More Links:  
 

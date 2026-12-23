@@ -1,6 +1,6 @@
 # Taddy API Skill, MCP Server, and Docs
 
-We have a couple of AI tools to help you get the most out of Taddy Podcast API
+We have 3 AI tools / resources to help you get the most out of Taddy Podcast API
 
 1. **Taddy API Skill** - We recommend using our [open-source skill](https://github.com/taddyorg/taddy-api-skills)  when you add Taddy Podcast API to your application. It gives your AI coding tool (Claude Code, Codex, Cursor etc.) our full API docs in Markdown, our GraphQL schema, and best practices for things like pagination and error handling.
 2. **MCP Server for Taddy API** – Use Taddy API’s MCP server if you want to get podcast data (including transcripts) inside ChatGPT, Claude, or any MCP-compatible app. ex) You can ask to "Find recent episodes that mention [my company] and summarize the positive and negative feedback"*.* 
@@ -8,21 +8,7 @@ We have a couple of AI tools to help you get the most out of Taddy Podcast API
 
 ## 1. Adding Taddy API’s Skill to your project
 
-```bash
-# Claude Code
-/plugin marketplace add taddyorg/taddy-api-skills
-/plugin install taddy-podcast-api@taddy-api
-# Plugins have the ability to auto-update
-
-# Codex
-# 1. Add github repo as an available plugin
-codex plugin marketplace add taddyorg/taddy-api-skills 
-# 2. Then open Codex, run /plugin and pick Taddy Podcast API. Plugins have the ability to auto-update
-
-# Other AI Tools
-Ask your AI agent to: Download the Taddy API skill from https://github.com/taddyorg/taddy-api-skills into your project's skills folder
-# Not a plugin, so you may have to update manually in the future
-```
+**Ask your AI agent to:** Download the Taddy API skill from [https://github.com/taddyorg/taddy-api-skills](https://github.com/taddyorg/taddy-api-skills) into your project's skills folder.
 
 ## 2. Adding Taddy API’s MCP server to your project
 
@@ -38,7 +24,7 @@ Follow these steps:
 2. Add link to the MCP Server: [https://taddy.org/mcp/podcast-api](https://taddy.org/mcp/podcast-api)
 3. Add Headers `x-account-id` and `x-api-key`. You will find these value on the [Taddy Dashboard](https://taddy.org/dashboard). 
     
-    **Note:** The Taddy API normally uses `x-user-id`, but Claude only supports a limited set of custom headers by default, and `x-user-id` isn’t one of them. Use `x-account-id` instead. We’ll map it to `x-user-id` automatically.
+    **Note:** Taddy API normally uses `x-user-id`, but Claude only supports a limited set of custom headers by default, and `x-user-id` isn’t one of them. Use `x-account-id` instead. We’ll map it to `x-user-id` automatically.
     
 
 ![](https://ax0.taddy.org/general/mcp-server-instructions-claude.png)

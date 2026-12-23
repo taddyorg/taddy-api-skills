@@ -49,8 +49,7 @@ Download the JSON file at https://ax3.taddy.org/db-snapshot/contents.json. You m
 **Example:**
 
 ```graphql
-curl -H "X-USER-ID: 1" -H "X-API-KEY: xyz..." \                                                                                           
-https://ax3.taddy.org/db-snapshot/contents.json > ~/Downloads/contents.json
+curl -H "X-USER-ID: 1" -H "X-API-KEY: xyz..." https://ax3.taddy.org/db-snapshot/contents.json > ~/Downloads/contents.json
 ```
 
 The JSON file lists available tables, when they were last updated, and the corresponding file names. 
@@ -99,8 +98,7 @@ To download each file listed in contents.json, use this format: https://ax3.tadd
 **Example:**
 
 ```graphql
-curl -H "X-USER-ID: 1" -H "X-API-KEY: xyz..." \                                                                                           
-https://ax3.taddy.org/db-snapshot/podcastseries.zip > ~/Downloads/podcastseries.zip
+curl -H "X-USER-ID: 1" -H "X-API-KEY: xyz..." https://ax3.taddy.org/db-snapshot/podcastseries.zip > ~/Downloads/podcastseries.zip
 ```
 
 **Note: If** you downgrade from Taddy Business Plan to a lower plan, you will lose access to future monthly snapshots.
